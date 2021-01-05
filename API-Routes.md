@@ -1,5 +1,3 @@
-# API Routes
-
 * ## `/users`
   All `:id` are integers.
   <pre>
