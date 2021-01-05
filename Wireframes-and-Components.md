@@ -1,8 +1,6 @@
 # Wireframes and Components
 
 * ## Home Page
-   TODO
+   ![Wireframe Layout of Home Page](https://github.com/scottgit/they-said/blob/main/readme_sources/They-Said-Home-Page-Wireframe.png)
 * ## Text Analysis
-   TODO
-* ## Hit Profiling
-   TODO 
+   ![Wireframe Layout of Text Analysis Screen](https://github.com/scottgit/they-said/blob/main/readme_sources/They-Said-Text-Analysis-Wireframe.png)
