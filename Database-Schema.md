@@ -1,6 +1,6 @@
 The database schema is illustrated here:
 
-![](https://github.com/scottgit/they-said/blob/main/readme_sources/TheySaid.png)
+![DB Schema shows users, texts, topics, and other tables and relations](https://github.com/scottgit/they-said/blob/main/readme_sources/TheySaid.png)
 
 Future expansion intends to add
 * Authors
