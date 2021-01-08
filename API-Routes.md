@@ -3,12 +3,13 @@
 * ## `/auth`
   All routes that deal with login and or _modifying _user information pass through the authorization route
   <pre>
-   /           > (ROOT) GET user authentication information
-   /signup     > POST creates user (then log's them in)
-   /login      > POST log's in user (creates authorization for id)
-   /logout     > POST log's out user (needs authorization)
-   /edit       > POST edit's user info (needs authorization)
-   /deactivate > POST soft deletes user by setting "deleted" status to TRUE, then log's them out
+   /             > (ROOT) GET user authentication information if route is protected
+   /signup       > POST creates user (then log's them in)
+   /login        > POST log's in user (creates authorization for id)
+   /logout       > POST log's out user (needs authorization)
+   /edit         > POST edit's user info (needs authorization)
+   /deactivate   > POST soft deletes user by setting "deleted" status to TRUE, then log's them out
+   /unauthorized > GET default if user is not authorized for that route
   </pre>
 
 * ## `/users`
