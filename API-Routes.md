@@ -22,22 +22,25 @@
   </pre>
 
 * ## `/texts`
-  All `:id` are integers. All `topic` are integers for topic id match. All non-GET routes require a verified, logged in user authorization.
+  All `:id` are integers. All `topic` are integers for topic id match. <br> All non-GET routes require a verified, logged in user authorization.
   <pre>
    /                   > GET list of all texts that have had an analysis ran with at least one rating done
    /:id                > GET text info for id
-   /:id/profile/:topic  > GET generated profile (see below) information for the text by the topic from the hits and associated ratings 
+   /:id/profile/:topic > GET generated profile (see below) information for the text by the topic 
+                         from the hits and associated ratings 
    /upload             > POST creates text
    /upload/:id         > POST edits text (if not "locked," which occurs on first analysis run)
    /delete/:id         > DELETE (not available once "locked")
-   /:id/add/:topic     > POST scans text with topic's hit_keys and creates hits (first run locks text from editing/deletion)
+   /:id/add/:topic     > POST scans text with topic's hit_keys and creates hits 
+                         (first run locks text from editing/deletion)
    /:id/add_hit        > POST to add custom_key hit to text
-   /:id/group/:hit     > PATCH to create hit group relations (body passes array content of other hit id's to group under the path :hit id )
+   /:id/group/:hit     > PATCH to create hit group relations (body passes array content of other 
+                         hit id's to group under the path :hit id )
    /:id/rate/:hit      > POST create ratings for the hit to build profile
   </pre>
 
-  A text's **profile** is generated based on the topic, using hits and associated ratings to the topic's arguments and position relation to that argument. It returns the following information related to the text:
-    * % of words related to hits vs. total text word count (i.e. texts.word_count / sum(hits.word_count))
+  A text's **profile** is generated based on the topic, using hits and associated ratings to the topic's <br> arguments and position relation to that argument. It returns the following information related to the text:
+    * % of words related to hits vs. total text word count (i.e. texts.word_count / sum(hits.word_count ))
     * Pro-Support 
        * Count of positive ratings made for "support" arguments
        * % Averaged rating of positive values of "support" argument ratings
