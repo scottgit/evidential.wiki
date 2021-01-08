@@ -1,13 +1,21 @@
+## All routes are prefixed with `/api`
+
+* ## `/auth`
+  All routes that deal with login and or _modifying _user information pass through the authorization route
+  <pre>
+   /           > (ROOT) GET user authentication information
+   /signup     > POST creates user (then log's them in)
+   /login      > POST log's in user (creates authorization for id)
+   /logout     > POST log's out user (needs authorization)
+   /edit       > POST edit's user info (needs authorization)
+   /deactivate > POST soft deletes user by setting "deleted" status to TRUE, then log's them out
+  </pre>
+
 * ## `/users`
   All `:id` are integers.
   <pre>
-   /:id        > GET user info for id (info varies depending on whether user is self)
-   /texts      > GET all texts added by user
-   /signup     > POST creates user
-   /login/:id  > POST log's in user with id (creates authorization for id)
-   /logout/:id > POST log's out user with id (needs authorization = id)
-   /edit/:id   > POST edit's user info with id (needs authorization = id)
-   /delete/:id > POST soft deletes user with id by setting "active" status to FALSE
+   /     > (ROOT) GET list of all users that includes publicly available information only
+   /:id  > GET user info for id (info varies depending on whether :id matches current authorized user)
   </pre>
 
 * ## `/topics`
