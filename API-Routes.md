@@ -20,7 +20,7 @@
   </pre>
 
 * ## `/claims`
-  All `:id` are either integers. All POST routes require a verified, logged in user authorization.
+  All `:id` and `:claim` are integers for id's. All POST routes require a verified, logged in user authorization.
   <pre>
    /                > GET list of all claims
    /:id             > GET claim info for id/key_name
@@ -40,7 +40,7 @@
    /upload             > POST creates text
    /upload/:id         > POST edits text (if not "locked," which occurs on first analysis run)
    /delete/:id         > DELETE (not available once "locked")
-   /:id/add/:claim     > POST scans text with claim's hit_keys and creates hits 
+   /:id/analyze/:claim > POST scans text with claim's hit_keys and creates hits 
                          (first run locks text from editing/deletion)
    /:id/add_hit        > POST to add custom_key hit to text
    /:id/group/:hit     > PATCH to create hit group relations (body passes array content of other 
